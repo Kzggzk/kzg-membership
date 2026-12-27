@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>会员权益 — KZG 会员站</title>
+  <meta name="description" content="KZG 会员站三层会员权益说明与意向登记入口。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="benefits">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">KZG</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="benefits.html" aria-current="page">会员权益</a>
+        <a href="join.html">开通登记</a>
+        <a href="auth.html" data-nav-guest>登录 / 注册</a>
+        <a href="member.html" data-nav-member hidden>会员专享区</a>
+        <button type="button" class="nav-logout-btn" data-nav-logout hidden>退出</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">会员权益</h1>
+        <p class="page-subtitle">意向会员不等同于付费会员。以下清晰区分「现在可用」与「正式开放后提供」的内容，当前阶段不收款。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid--3">
+          <!-- 层级 1：免费注册会员 -->
+          <article id="tier-free" class="card tier-card">
+            <div>
+              <div class="tier-head">
+                <h2 class="tier-name">免费注册会员</h2>
+                <p class="tier-tagline">先建立框架</p>
+                <span class="tier-price">即将开放</span>
+              </div>
+              <ul class="benefit-list" style="margin-top: 18px;">
+                <li class="benefit-item">
+                  <span class="tag tag--now">现在可用</span>
+                  <span>新手导读 1 篇，了解宏观、行业、全球市场的基本观察顺序。</span>
+                </li>
+                <li class="benefit-item">
+                  <span class="tag tag--now">现在可用</span>
+                  <span>查看专享内容目录预告。</span>
+                </li>
+              </ul>
+            </div>
+            <a class="btn btn--secondary btn--block" href="auth.html" data-free-tier-cta>免费注册</a>
+          </article>
+
+          <!-- 层级 2：半年卡（意向登记） -->
+          <article id="tier-half-year" class="card tier-card">
+            <div>
+              <div class="tier-head">
+                <h2 class="tier-name">半年卡（意向登记）</h2>
+                <p class="tier-tagline">跟着节奏系统学</p>
+                <span class="tier-price">即将开放</span>
+              </div>
+              <ul class="benefit-list" style="margin-top: 18px;">
+                <li class="benefit-item">
+                  <span class="tag tag--now">现在可用</span>
+                  <span>专享区首批专题解读（不少于 3 篇）。</span>
+                </li>
+                <li class="benefit-item">
+                  <span class="tag tag--now">现在可用</span>
+                  <span>在专享区查看自己的登记状态。</span>
+                </li>
+                <li class="benefit-item">
+                  <span class="tag tag--planned">正式开放后提供</span>
+                  <span>会员直播，每周两次，讲解框架与公开信息。</span>
+                </li>
+                <li class="benefit-item">
+                  <span class="tag tag--planned">正式开放后提供</span>
+                  <span>深度解读，每月 1 篇。</span>
+                </li>
+                <li class="benefit-item">
+                  <span class="tag tag--planned">正式开放后提供</span>
+                  <span>1V1 助理服务，在站内提交问题、站内查看回复，范围限于内容学习与使用问题。</span>
+                </li>
+              </ul>
+            </div>
+            <a class="btn btn--secondary btn--block" href="join.html?tier=half_year">登记半年卡意向</a>
+          </article>
+
+          <!-- 层级 3：年卡（意向登记） -->
+          <article id="tier-annual" class="card tier-card card--featured">
+            <div>
+              <div class="tier-head">
+                <h2 class="tier-name">年卡（意向登记）</h2>
+                <p class="tier-tagline">用一年走完一个观察周期</p>
+                <span class="tier-price">即将开放</span>
+              </div>
+              <ul class="benefit-list" style="margin-top: 18px;">
+                <li class="benefit-item">
+                  <span class="tag tag--now">现在可用</span>
+                  <span>与半年卡意向会员相同的专享内容。</span>
+                </li>
+                <li class="benefit-item">
+                  <span class="tag tag--planned">正式开放后提供</span>
+                  <span>半年卡全部计划权益，服务期为一年。</span>
+                </li>
+                <li class="benefit-item">
+                  <span class="tag tag--planned">正式开放后提供</span>
+                  <span>年度框架复盘 1 份，回顾全年主线与框架变化。</span>
+                </li>
+                <li class="benefit-item">
+                  <span class="tag tag--planned">正式开放后提供</span>
+                  <span>季度专题解读，每季度 1 篇。</span>
+                </li>
+              </ul>
+            </div>
+            <a class="btn btn--primary btn--block" href="join.html?tier=annual">登记年卡意向</a>
+          </article>
+        </div>
+
+        <p class="disclaimer-inline">
+          标注「正式开放后提供」的内容为当前规划，具体以正式开放时的公示为准。
+        </p>
+        <p class="disclaimer-inline">
+          本站内容为宏观、行业与全球市场的框架与信息整理，仅供学习参考，不构成任何投资建议。市场有风险，决策需独立判断。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        本站内容为宏观、行业与全球市场的框架与信息整理，仅供学习参考，不构成任何投资建议。
+      </p>
+      <div class="footer-links">
+        <a href="privacy.html">隐私说明</a>
+        <a href="privacy.html#disclaimer">完整免责声明</a>
+        <a href="benefits.html">会员权益</a>
+        <a href="join.html">开通登记</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

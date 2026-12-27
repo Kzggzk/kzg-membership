@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>注册与登录 — KZG 会员站</title>
+  <meta name="description" content="使用邮箱注册或登录 KZG 会员站账号。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="auth">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">KZG</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="benefits.html">会员权益</a>
+        <a href="join.html">开通登记</a>
+        <a href="auth.html" aria-current="page" data-nav-guest>登录 / 注册</a>
+        <a href="member.html" data-nav-member hidden>会员专享区</a>
+        <button type="button" class="nav-logout-btn" data-nav-logout hidden>退出</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container container--narrow">
+        <h1 class="page-title">注册与登录</h1>
+        <p class="page-subtitle">使用常用邮箱创建账号，用于保存你的登记状态与访问专享区。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <!-- 降级模式提示 -->
+        <div id="auth-degraded-notice" class="notice" hidden>
+          <h2 class="notice-title">注册功能即将开放</h2>
+          <p>当前站点处于意向登记阶段，在线注册与登录服务尚未接入。你可以先提交开通意向登记，表单将通过邮件方式留存。</p>
+          <div style="margin-top: 16px;">
+            <a class="btn btn--primary btn--block" href="join.html">先登记意向</a>
+          </div>
+        </div>
+
+        <!-- 跳转原因提示 -->
+        <div id="auth-context-notice" class="notice" hidden></div>
+
+        <!-- 状态反馈 -->
+        <div id="auth-feedback" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <!-- 已登录状态面板 -->
+        <div id="auth-signed-in-panel" class="card" hidden>
+          <h2 class="card-title">你已登录</h2>
+          <p class="card-desc">当前账号：<strong id="auth-signed-in-email"></strong></p>
+          <div class="btn-row" style="margin-top: 20px;">
+            <a class="btn btn--primary" href="member.html">进入会员专享区</a>
+            <button type="button" class="btn btn--secondary" data-logout-btn>退出登录</button>
+          </div>
+        </div>
+
+        <!-- 登录 / 注册 / 重置表单容器 -->
+        <div id="auth-forms-wrap">
+          <div class="tabs" role="tablist" aria-label="账号操作切换">
+            <button id="tab-login" class="tab-btn" type="button" role="tab" aria-selected="true">登录</button>
+            <button id="tab-register" class="tab-btn" type="button" role="tab" aria-selected="false">注册</button>
+          </div>
+
+          <!-- 登录表单 -->
+          <form id="login-form" class="form-stack" novalidate>
+            <div class="field">
+              <label for="login-email">邮箱</label>
+              <input id="login-email" class="input" type="email" autocomplete="email" placeholder="name@example.com" required />
+            </div>
+            <div class="field">
+              <label for="login-password">密码</label>
+              <input id="login-password" class="input" type="password" autocomplete="current-password" minlength="8" placeholder="请输入至少 8 位密码" required />
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">登录</button>
+            <div class="form-aux">
+              <button id="open-reset-btn" type="button" class="link-btn">忘记密码？发送重置邮件</button>
+            </div>
+          </form>
+
+          <!-- 注册表单 -->
+          <form id="register-form" class="form-stack" hidden novalidate>
+            <div class="field">
+              <label for="register-email">邮箱</label>
+              <input id="register-email" class="input" type="email" autocomplete="email" placeholder="name@example.com" required />
+            </div>
+            <div class="field">
+              <label for="register-password">设置密码（至少 8 位）</label>
+              <input id="register-password" class="input" type="password" autocomplete="new-password" minlength="8" placeholder="请设置至少 8 位密码" required />
+            </div>
+            <label class="check-item">
+              <input id="register-consent" type="checkbox" required />
+              <span>
+                我已阅读并同意
+                <a href="privacy.html" target="_blank" rel="noopener">隐私说明</a>
+                与
+                <a href="privacy.html#disclaimer" target="_blank" rel="noopener">免责声明</a>
+              </span>
+            </label>
+            <button type="submit" class="btn btn--primary btn--block">免费注册</button>
+          </form>
+
+          <!-- 忘记密码表单 -->
+          <form id="reset-form" class="form-stack" hidden novalidate>
+            <div class="field">
+              <label for="reset-email">注册邮箱</label>
+              <input id="reset-email" class="input" type="email" autocomplete="email" placeholder="请输入注册时填写的邮箱" required />
+              <p class="field-hint">我们将向该邮箱发送重置链接，点击后回到本页设置新密码。</p>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">发送重置邮件</button>
+            <div class="form-aux">
+              <button id="back-to-login-btn" type="button" class="link-btn">返回登录</button>
+            </div>
+          </form>
+
+          <!-- 重置邮件回跳：设置新密码表单 -->
+          <form id="update-password-form" class="form-stack" hidden novalidate>
+            <div class="field">
+              <label for="new-password">设置新密码（至少 8 位）</label>
+              <input id="new-password" class="input" type="password" autocomplete="new-password" minlength="8" placeholder="请输入新的密码" required />
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">确认更新密码</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        本站内容为宏观、行业与全球市场的框架与信息整理，仅供学习参考，不构成任何投资建议。
+      </p>
+      <div class="footer-links">
+        <a href="privacy.html">隐私说明</a>
+        <a href="privacy.html#disclaimer">完整免责声明</a>
+        <a href="benefits.html">会员权益</a>
+        <a href="join.html">开通登记</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

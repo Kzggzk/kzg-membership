@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私说明与免责声明 — KZG 会员站</title>
+  <meta name="description" content="KZG 会员站隐私保护说明及完整免责声明。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="privacy">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">KZG</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="benefits.html">会员权益</a>
+        <a href="join.html">开通登记</a>
+        <a href="auth.html" data-nav-guest>登录 / 注册</a>
+        <a href="member.html" data-nav-member hidden>会员专享区</a>
+        <button type="button" class="nav-logout-btn" data-nav-logout hidden>退出</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container container--narrow">
+        <h1 class="page-title">隐私说明与免责声明</h1>
+        <p class="page-subtitle">在注册或提交意向登记前，请仔细阅读以下条款。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container--narrow prose">
+        <h2 id="privacy">一、隐私说明</h2>
+
+        <h3>1. 我们收集的信息</h3>
+        <p>仅在您主动注册账号或提交开通意向登记时，收集以下必要字段：</p>
+        <ul>
+          <li>账号注册信息：电子邮箱地址（用于账号登录、验证与密码重置）。</li>
+          <li>意向登记信息：姓名或称呼、联系邮箱、微信号（登记表联系字段）、意向卡种、关注方向及您主动填写的留言内容。</li>
+          <li>基础访问来源：仅记录页面链接自带的来源标识参数（用于统计访问渠道）。</li>
+        </ul>
+        <p>本站不收集您的身份证件号码、银行卡信息、资产状况或个人持仓记录。</p>
+
+        <h3>2. 信息用途与保存期限</h3>
+        <ul>
+          <li>用于账号身份核验、展示您的登记状态，以及在会员服务正式开放时与您取得联系。</li>
+          <li>我们仅在实现上述目的所必需的期限内保存您的信息，或依据您的删除请求及时清除。</li>
+        </ul>
+
+        <h3>3. 第三方基础服务</h3>
+        <p>
+          本站静态页面与后端认证、数据存储分别依托静态托管服务（如 Netlify / 同类静态托管）与 Supabase 提供的认证及数据库服务。数据库已启用行级安全策略（RLS），您仅可访问自身账号下的数据，未经您同意不会向无关第三方出售或披露。
+        </p>
+
+        <h3>4. 查询、更正与删除</h3>
+        <p>
+          您可随时通过联系邮箱 <strong>kzg6886@muse.ai</strong> 申请查询、更正或删除您的账号与意向登记信息，我们将在核验身份后的合理期限内处理。
+        </p>
+
+        <h3>5. 运营主体披露说明</h3>
+        <p>
+          本站当前处于前期测试与意向收集阶段，正式对外运营前的个人信息处理者主体信息将依法完成确认与公示。
+        </p>
+
+        <h2 id="disclaimer">二、完整免责声明</h2>
+        <ul>
+          <li><strong>内容性质：</strong>本站所载全部文字、目录与框架整理均属于宏观、行业与全球市场的通识性信息与研究方法分享，仅供学习交流参考。</li>
+          <li><strong>非投资建议：</strong>本站不构成任何形式的投资建议、证券咨询或买卖操作指导，不提供个股推荐，亦不作任何结果或回报承诺。</li>
+          <li><strong>信息局限性：</strong>相关素材来源于公开渠道整理，可能存在发布滞后、统计口径差异或客观误差，本站不对其完整性与绝对准确性作担保。</li>
+          <li><strong>历史不代表未来：</strong>过往周期规律、历史案例与行业演变仅用于框架教学，不代表未来表现。</li>
+          <li><strong>独立决策：</strong>市场存在波动与不确定性，任何基于公开信息作出的判断与决定均由用户本人独立承担全部责任。</li>
+          <li><strong>意向登记性质：</strong>本站当前不设收款入口，提交开通意向登记仅表示您愿意接收后续开放通知，不构成购买合同或任何付款义务。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        本站内容为宏观、行业与全球市场的框架与信息整理，仅供学习参考，不构成任何投资建议。
+      </p>
+      <div class="footer-links">
+        <a href="privacy.html" aria-current="page">隐私说明</a>
+        <a href="privacy.html#disclaimer">完整免责声明</a>
+        <a href="benefits.html">会员权益</a>
+        <a href="join.html">开通登记</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

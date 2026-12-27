@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>开通登记 — KZG 会员站</title>
+  <meta name="description" content="提交 KZG 会员开通意向登记，本页不收款。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="join">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">KZG</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="benefits.html">会员权益</a>
+        <a href="join.html" aria-current="page">开通登记</a>
+        <a href="auth.html" data-nav-guest>登录 / 注册</a>
+        <a href="member.html" data-nav-member hidden>会员专享区</a>
+        <button type="button" class="nav-logout-btn" data-nav-logout hidden>退出</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container container--narrow">
+        <h1 class="page-title">开通意向登记</h1>
+        <p class="page-subtitle">留下你的意向卡种与联系信息，待正式开放后优先通知。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <!-- 合规置顶说明 -->
+        <div class="notice">
+          <h2 class="notice-title">当前为意向登记，不收取任何费用</h2>
+          <p>本页仅作意向登记，不收取任何费用，不构成购买或预订，也不产生任何付款义务。</p>
+        </div>
+
+        <!-- 降级模式说明 -->
+        <div id="join-degraded-notice" class="notice" hidden>
+          <h2 class="notice-title">邮件登记模式</h2>
+          <p>在线登记服务尚未接入，提交后将为你生成一封意向登记邮件（收件人见下方）。如内置浏览器无法直接打开邮件客户端，可直接复制登记内容后手动发送。</p>
+        </div>
+
+        <!-- 表单错误/状态反馈 -->
+        <div id="join-feedback" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <!-- 正式模式成功态 -->
+        <div id="join-success-box" class="notice notice--success" hidden>
+          <h2 class="notice-title">登记成功，专享区已为你打开</h2>
+          <p>我们已收到你的意向记录，你可以前往会员专享区查看当前开放内容与登记状态。</p>
+          <div style="margin-top: 16px;">
+            <a class="btn btn--primary btn--block" href="member.html">进入专享区</a>
+          </div>
+        </div>
+
+        <!-- 登记表单 -->
+        <form id="join-form" class="form-stack" novalidate>
+          <div class="field">
+            <label for="join-name">姓名 / 称呼（必填）</label>
+            <input id="join-name" name="name" class="input" type="text" maxlength="30" placeholder="例如：林先生 / Alex" required />
+          </div>
+
+          <div class="field">
+            <label for="join-email">联系邮箱（必填）</label>
+            <input id="join-email" name="email" class="input" type="email" autocomplete="email" placeholder="name@example.com" required />
+          </div>
+
+          <div class="field">
+            <label for="join-wechat">微信号（必填）</label>
+            <input id="join-wechat" name="wechat" class="input" type="text" maxlength="64" placeholder="请填写用于正式开放通知的微信号" required />
+            <p class="field-hint">仅作为意向登记联系字段保存，用于后续正式开放回访，不向第三方共享。</p>
+          </div>
+
+          <div class="field">
+            <label for="join-tier">意向卡种（必填）</label>
+            <select id="join-tier" name="tier" class="select" required>
+              <option value="">请选择意向卡种</option>
+              <option value="half_year">半年卡（意向登记）— 价格即将开放</option>
+              <option value="annual">年卡（意向登记）— 价格即将开放</option>
+            </select>
+          </div>
+
+          <fieldset class="field">
+            <legend>关注方向（可多选）</legend>
+            <div class="check-group">
+              <label class="check-item">
+                <input type="checkbox" name="interests" value="macro" />
+                <span>宏观框架</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="interests" value="industry" />
+                <span>行业梳理</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="interests" value="global" />
+                <span>全球市场</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="join-message">想解决的问题（选填，200 字以内）</label>
+            <textarea id="join-message" name="message" class="textarea" maxlength="200" placeholder="例如：希望了解宏观指标之间的逻辑关系，或梳理某类行业的研究框架。"></textarea>
+          </div>
+
+          <label class="check-item">
+            <input id="join-consent" type="checkbox" required />
+            <span>
+              我已知悉本次提交仅为意向登记、不涉及收款，并阅读同意
+              <a href="privacy.html" target="_blank" rel="noopener">隐私说明</a>
+              与
+              <a href="privacy.html#disclaimer" target="_blank" rel="noopener">免责声明</a>
+            </span>
+          </label>
+
+          <p class="disclaimer-inline" style="margin-top: 0;">
+            本站内容为宏观、行业与全球市场的框架与信息整理，仅供学习参考，不构成任何投资建议。市场有风险，决策需独立判断。
+          </p>
+
+          <button type="submit" class="btn btn--primary btn--block">提交开通意向</button>
+        </form>
+
+        <!-- 降级模式邮件兜底与复制面板 -->
+        <div id="join-fallback-box" class="fallback-box" hidden>
+          <h2 class="card-title" style="margin: 0;">请在邮件中点击发送后才算完成</h2>
+          <p class="card-desc">
+            收件邮箱：<strong id="fallback-email"></strong>。若浏览器未自动打开邮件应用，请点击下方按钮打开，或复制下方文本通过任意邮箱发送。
+          </p>
+          <pre id="fallback-preview" class="fallback-pre"></pre>
+          <div class="btn-row">
+            <a id="fallback-mailto-btn" class="btn btn--primary" href="#">打开邮件客户端发送</a>
+            <button id="fallback-copy-btn" type="button" class="btn btn--secondary">复制登记内容</button>
+          </div>
+          <p id="fallback-copy-status" class="field-hint" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        本站内容为宏观、行业与全球市场的框架与信息整理，仅供学习参考，不构成任何投资建议。
+      </p>
+      <div class="footer-links">
+        <a href="privacy.html">隐私说明</a>
+        <a href="privacy.html#disclaimer">完整免责声明</a>
+        <a href="benefits.html">会员权益</a>
+        <a href="join.html">开通登记</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>会员专享区 — KZG 会员站</title>
+  <meta name="description" content="KZG 会员站专享内容区，需登录账号后访问。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<!-- 鉴权拦截由 app.js 在页面加载时执行：先检查 session，无 session 立即跳转 auth.html -->
+<body data-page="member" data-require-auth="true">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">KZG</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="benefits.html">会员权益</a>
+        <a href="join.html">开通登记</a>
+        <a href="auth.html" data-nav-guest>登录 / 注册</a>
+        <a href="member.html" aria-current="page" data-nav-member hidden>会员专享区</a>
+        <button type="button" class="nav-logout-btn" data-nav-logout hidden>退出</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">会员专享区</h1>
+        <p class="page-subtitle">框架导读、专题解读目录与个人登记状态。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- 加载态（未鉴权前隐藏专享内容） -->
+        <div id="member-loading" class="notice">
+          正在核验登录状态，请稍候…
+        </div>
+
+        <!-- 降级模式提示 -->
+        <div id="member-degraded" class="notice" hidden>
+          <h2 class="notice-title">专享区即将开放</h2>
+          <p>当前站点处于意向登记阶段，在线登录与专享内容库尚未接入。你可以先提交开通意向登记，正式开放后将通知访问。</p>
+          <div style="margin-top: 16px;">
+            <a class="btn btn--primary" href="join.html">先去登记意向</a>
+          </div>
+        </div>
+
+        <!-- 登录后主体 -->
+        <div id="member-app" hidden>
+          <!-- 顶部身份栏 -->
+          <div class="member-bar">
+            <div class="member-identity">
+              <strong id="member-display-name">会员</strong>
+              <span id="member-identity-badge" class="member-badge">免费注册会员</span>
+            </div>
+            <button type="button" class="btn btn--secondary" data-logout-btn>退出登录</button>
+          </div>
+
+          <!-- 状态 A：已注册未登记引导 -->
+          <div id="member-unregistered-notice" class="notice" hidden>
+            <h2 class="notice-title">已注册未登记</h2>
+            <p>你已完成账号注册，但尚未提交开通意向登记。完成登记后即可解锁当前专享内容墙（本阶段不收款，仅作意向登记）。</p>
+            <div style="margin-top: 16px;">
+              <a class="btn btn--primary" href="join.html">登记意向，打开专享内容</a>
+            </div>
+          </div>
+
+          <!-- 新手导读（注册会员即可查看） -->
+          <div style="margin-bottom: 36px;">
+            <h2 class="section-title">新手导读</h2>
+            <div id="member-guide-slot" class="post-list">
+              <article class="post-card">
+                <div class="post-meta">
+                  <span>公开导读 · 框架入门</span>
+                  <span>示例占位</span>
+                </div>
+                <h3 class="card-title">从这里开始：三步搭建你的市场观察框架</h3>
+                <p class="card-desc">
+                  了解如何按「宏观周期 → 行业结构 → 全球联动」的顺序整理公开信息。正式上线后，完整导读正文将从内容库实时加载。
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- 状态 A 专属：置灰占位内容墙示例 -->
+          <div id="member-locked-wall" hidden>
+            <h2 class="section-title">专享内容墙预告（占位示例）</h2>
+            <p class="section-lead">以下为专享内容墙结构示意，完成意向登记后即可阅读数据库内已发布的完整专题正文。</p>
+            <div class="post-list">
+              <article class="post-card post-card--locked">
+                <div class="post-meta">
+                  <span>宏观框架</span>
+                  <span>占位示例 · 登记意向后可见</span>
+                </div>
+                <h3 class="card-title">专题解读占位 01：宏观观察框架总览</h3>
+                <p class="card-desc">内容墙占位条目，正式发布后由后台录入并按权限展示。</p>
+              </article>
+
+              <article class="post-card post-card--locked">
+                <div class="post-meta">
+                  <span>行业梳理</span>
+                  <span>占位示例 · 登记意向后可见</span>
+                </div>
+                <h3 class="card-title">专题解读占位 02：行业景气度跟踪方法</h3>
+                <p class="card-desc">内容墙占位条目，正式发布后由后台录入并按权限展示。</p>
+              </article>
+
+              <article class="post-card post-card--locked">
+                <div class="post-meta">
+                  <span>全球市场</span>
+                  <span>占位示例 · 登记意向后可见</span>
+                </div>
+                <h3 class="card-title">深度解读占位 03：跨市场变量联动观察</h3>
+                <p class="card-desc">内容墙占位条目，正式发布后由后台录入并按权限展示。</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- 状态 B：已登录且已登记的内容墙 -->
+          <div id="member-unlocked-wall" hidden>
+            <h2 class="section-title">专享内容列表</h2>
+            <div id="member-empty-state" class="notice" hidden>
+              <h3 class="notice-title">首批内容整理中</h3>
+              <p>专享内容库已与你的账号权限绑定，内容团队发布后将自动在此展示。</p>
+            </div>
+            <div id="member-posts-list" class="post-list"></div>
+          </div>
+
+          <!-- 我的登记记录 -->
+          <div id="member-leads-section" style="margin-top: 40px;" hidden>
+            <h2 class="section-title">我的登记</h2>
+            <div id="member-leads-list" class="lead-status-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        本站内容为宏观、行业与全球市场的框架与信息整理，仅供学习参考，不构成任何投资建议。
+      </p>
+      <div class="footer-links">
+        <a href="privacy.html">隐私说明</a>
+        <a href="privacy.html#disclaimer">完整免责声明</a>
+        <a href="benefits.html">会员权益</a>
+        <a href="join.html">开通登记</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
